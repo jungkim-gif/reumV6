@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reum Interior</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --w:   #f8f6f2;
+      --p:   #f0ece4;
+      --ink: #1a1814;
+      --mid: #6a6560;
+      --sft: #b8b2aa;
+      --wd:  #b89870;
+      --wd2: #d4b88a;
+      --ln:  #e4dfd8;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-snap-type: y mandatory; overflow-y: scroll; scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans KR', sans-serif; font-weight:300; background: var(--w); color: var(--ink); }
+
+    /* ── NAV (overlay) ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 1.4rem 3rem;
+      mix-blend-mode: normal;
+    }
+    .nav-logo {
+      font-family: 'Cormorant', serif;
+      font-size:22px; font-style:italic; font-weight:300;
+      color: var(--ink); letter-spacing:0.04em;
+    }
+    .nav-right { display:flex; align-items:center; gap:2rem; }
+    .nav-dot-wrap { display:flex; flex-direction:column; gap:6px; cursor:pointer; }
+    .nav-dot { width:20px; height:1px; background: var(--ink); transition: width 0.2s; }
+    .nav-dot:nth-child(2) { width:14px; }
+    .nav-dot-wrap:hover .nav-dot { width:20px; }
+    .nav-cta {
+      font-size:11px; letter-spacing:0.14em;
+      color: var(--ink); border:1px solid var(--ink);
+      padding:0.45rem 1.2rem; text-decoration:none;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--ink); color: var(--w); }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-ind {
+      position:fixed; right:2rem; top:50%; transform:translateY(-50%);
+      z-index:200; display:flex; flex-direction:column; gap:8px;
+      align-items:center;
+    }
+    .scroll-dot {
+      width:6px; height:6px; border-radius:50%;
+      border:1px solid var(--sft); cursor:pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .scroll-dot.active { background: var(--wd); border-color: var(--wd); }
+
+    /* ── SECTION BASE ── */
+    section {
+      scroll-snap-align: start;
+      height: 100vh; width:100%;
+      position:relative; overflow:hidden;
+      display:flex;
+    }
+
+    /* ── 01 HERO ── */
+    #s1 { background: var(--w); }
+    .s1-left {
+      width:58%; padding: 0 3rem;
+      display:flex; flex-direction:column;
+      justify-content:center; gap:2.4rem;
+      border-right:1px solid var(--ln);
+    }
+    .s1-eyebrow {
+      font-size:10px; letter-spacing:0.28em;
+      color: var(--wd); text-transform:uppercase;
+    }
+    .s1-title {
+      font-family:'Cormorant', serif;
+      font-size: clamp(52px,6vw,90px);
+      font-weight:300; line-height:1.05;
+      letter-spacing:-0.01em;
+    }
+    .s1-title em { font-style:italic; color: var(--wd); }
+    .s1-desc { font-size:14px; color: var(--mid); line-height:1.9; max-width:400px; }
+    .s1-actions { display:flex; gap:1rem; }
+    .btn-dark {
+      font-size:11px; letter-spacing:0.12em;
+      background: var(--ink); color: var(--w);
+      padding:0.8rem 2rem; text-decoration:none;
+      transition:background 0.2s;
+    }
+    .btn-dark:hover { background: var(--wd); }
+    .btn-ghost {
+      font-size:11px; letter-spacing:0.1em;
+      color: var(--mid); text-decoration:none;
+      padding:0.8rem 1.4rem; border:1px solid var(--ln);
+      transition:all 0.2s;
+    }
+    .btn-ghost:hover { border-color:var(--mid); color:var(--ink); }
+    .s1-right {
+      flex:1; background: var(--p);
+      display:flex; flex-direction:column;
+    }
+    .s1-img {
+      flex:1; display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+    .s1-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .s1-img-ph {
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+    }
+    .s1-img-ph svg { opacity:0.25; }
+    .s1-img-ph p { font-size:10px; letter-spacing:0.18em; color:var(--sft); text-transform:uppercase; }
+    .s1-stats {
+      border-top:1px solid var(--ln);
+      display:grid; grid-template-columns:repeat(3,1fr);
+    }
+    .s1-stat {
+      padding:1.4rem 1.2rem;
+      border-right:1px solid var(--ln);
+    }
+    .s1-stat:last-child { border-right:none; }
+    .s1-stat-n {
+      font-family:'Cormorant',serif;
+      font-size:32px; font-weight:300; color:var(--ink);
+      display:block; line-height:1;
+    }
+    .s1-stat-l {
+      font-size:9px; letter-spacing:0.16em; color:var(--sft);
+      text-transform:uppercase; display:block; margin-top:4px;
+    }
+    .s1-scroll {
+      position:absolute; bottom:2.4rem; left:3rem;
+      display:flex; align-items:center; gap:10px;
+    }
+    .s1-scroll-line { width:36px; height:1px; background:var(--sft); }
+    .s1-scroll p { font-size:9px; letter-spacing:0.2em; color:var(--sft); text-transform:uppercase; }
+
+    /* ── 02 SERVICES ── */
+    #s2 { background: var(--ink); flex-direction:column; justify-content:center; padding:0 3rem; }
+    .s2-head {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      margin-bottom:3rem; padding-bottom:1.4rem;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+    .s2-eyebrow { font-size:10px; letter-spacing:0.24em; color:var(--wd); margin-bottom:0.5rem; }
+    .s2-title {
+      font-family:'Cormorant',serif;
+      font-size:48px; font-weight:300; color:#f8f6f2;
+      line-height:1.1;
+    }
+    .s2-title em { font-style:italic; }
+    .s2-subtitle { font-size:12px; color:rgba(255,255,255,0.35); letter-spacing:0.06em; }
+    .s2-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.07); }
+    .s2-card {
+      background:var(--ink); padding:2.2rem 1.8rem;
+      transition:background 0.25s;
+    }
+    .s2-card:hover { background:#222; }
+    .s2-idx {
+      font-family:'Cormorant',serif; font-size:11px;
+      color:var(--wd); letter-spacing:0.1em;
+      display:block; margin-bottom:1.2rem;
+    }
+    .s2-name {
+      font-family:'Cormorant',serif; font-size:22px;
+      color:#f8f6f2; margin-bottom:0.8rem; font-weight:300;
+    }
+    .s2-desc { font-size:12px; color:rgba(255,255,255,0.4); line-height:1.85; }
+    .s2-line { width:24px; height:1px; background:var(--wd); margin-bottom:1.2rem; }
+
+    /* ── 03 GALLERY ── */
+    #s3 { background:var(--p); flex-direction:column; }
+    .s3-top {
+      padding:3rem 3rem 2rem;
+      display:flex; justify-content:space-between; align-items:flex-end;
+      border-bottom:1px solid var(--ln);
+    }
+    .s3-eyebrow { font-size:10px; letter-spacing:0.24em; color:var(--wd); margin-bottom:0.5rem; }
+    .s3-title {
+      font-family:'Cormorant',serif;
+      font-size:44px; font-weight:300; color:var(--ink); line-height:1.1;
+    }
+    .s3-title em { font-style:italic; }
+    .s3-note { font-size:12px; color:var(--sft); letter-spacing:0.06em; }
+    .s3-grid {
+      flex:1;
+      display:grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap:2px;
+    }
+    .s3-cell {
+      background:#ddd9d0;
+      position:relative; overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .s3-cell:first-child { grid-row:span 2; }
+    .s3-cell img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .s3-cell-label {
+      position:absolute; bottom:12px; left:14px;
+      font-size:9px; letter-spacing:0.18em;
+      color:rgba(0,0,0,0.35); text-transform:uppercase; z-index:1;
+    }
+    .s3-ph { opacity:0.2; }
+
+    /* ── 04 REVIEWS ── */
+    #s4 { background:var(--w); flex-direction:column; justify-content:center; padding:0 3rem; }
+    .s4-head {
+      margin-bottom:3rem;
+      display:flex; justify-content:space-between; align-items:flex-end;
+    }
+    .s4-eyebrow { font-size:10px; letter-spacing:0.24em; color:var(--wd); margin-bottom:0.5rem; }
+    .s4-title {
+      font-family:'Cormorant',serif;
+      font-size:44px; font-weight:300; color:var(--ink); line-height:1.1;
+    }
+    .s4-title em { font-style:italic; }
+    .s4-total { font-size:12px; color:var(--sft); }
+    .s4-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .s4-card { background:var(--p); padding:2.2rem 2rem; }
+    .s4-bar { width:24px; height:1px; background:var(--wd); margin-bottom:1.4rem; }
+    .s4-quote {
+      font-family:'Cormorant',serif; font-size:16px;
+      font-style:italic; font-weight:300;
+      color:var(--ink); line-height:1.8; margin-bottom:1.6rem;
+    }
+    .s4-sep { width:100%; height:1px; background:var(--ln); margin-bottom:1.2rem; }
+    .s4-author { display:flex; align-items:center; gap:10px; }
+    .s4-avatar {
+      width:34px; height:34px; border-radius:50%;
+      background:var(--wd2); display:flex;
+      align-items:center; justify-content:center;
+      font-family:'Cormorant',serif; font-size:14px; color:#fff;
+    }
+    .s4-name { font-size:13px; color:var(--ink); }
+    .s4-loc { font-size:11px; color:var(--sft); margin-top:2px; }
+    .s4-stars { font-size:10px; color:var(--wd); margin-top:2px; }
+
+    /* ── 05 CONTACT ── */
+    #s5 { background:var(--p); }
+    .s5-left {
+      width:50%; background:var(--ink);
+      display:flex; flex-direction:column;
+      justify-content:center; padding:0 4rem;
+      gap:2rem; border-right:none;
+    }
+    .s5-eyebrow { font-size:10px; letter-spacing:0.24em; color:var(--wd); }
+    .s5-title {
+      font-family:'Cormorant',serif;
+      font-size:clamp(42px,5vw,68px); font-weight:300;
+      color:#f8f6f2; line-height:1.1;
+    }
+    .s5-title em { font-style:italic; color:var(--wd2); }
+    .s5-desc { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.85; }
+    .s5-info { display:flex; flex-direction:column; gap:0.6rem; }
+    .s5-info-item { font-size:12px; color:rgba(255,255,255,0.35); letter-spacing:0.06em; }
+    .s5-right {
+      flex:1; display:flex; flex-direction:column;
+      justify-content:center; padding:0 4rem; gap:16px;
+    }
+    .s5-form-label {
+      font-size:10px; letter-spacing:0.2em;
+      color:var(--sft); text-transform:uppercase;
+      margin-bottom:0.8rem; display:block;
+    }
+    .s5-right input, .s5-right select {
+      width:100%; background:transparent;
+      border:none; border-bottom:1px solid var(--ln);
+      padding:0.7rem 0; font-size:13px;
+      font-family:'Noto Sans KR',sans-serif; font-weight:300;
+      color:var(--ink); outline:none;
+      transition:border-color 0.2s;
+      -webkit-appearance:none;
+    }
+    .s5-right input::placeholder { color:var(--sft); }
+    .s5-right input:focus { border-color:var(--wd); }
+    .s5-btn {
+      margin-top:0.5rem;
+      background:var(--ink); border:none;
+      padding:1rem 2.4rem; font-size:12px;
+      letter-spacing:0.14em; color:var(--w);
+      font-family:'Noto Sans KR',sans-serif;
+      cursor:pointer; transition:background 0.2s;
+      align-self:flex-start;
+    }
+    .s5-btn:hover { background:var(--wd); }
+
+    /* ── FOOTER inside s5 ── */
+    .s5-footer {
+      position:absolute; bottom:0; left:0; right:0;
+      padding:1.2rem 3rem;
+      display:flex; justify-content:space-between; align-items:center;
+      border-top:1px solid var(--ln);
+      background:var(--p);
+    }
+    .s5-ft-logo {
+      font-family:'Cormorant',serif; font-style:italic;
+      font-size:16px; color:var(--mid);
+    }
+    .s5-ft-copy { font-size:11px; color:var(--sft); letter-spacing:0.06em; }
+    .s5-ft-links { display:flex; gap:1.4rem; list-style:none; }
+    .s5-ft-links a { font-size:11px; color:var(--sft); text-decoration:none; letter-spacing:0.06em; transition:color 0.2s; }
+    .s5-ft-links a:hover { color:var(--wd); }
+
+    /* ── FADE-IN ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .s1-eyebrow { animation:fadeUp 0.5s 0.1s both; }
+    .s1-title   { animation:fadeUp 0.6s 0.22s both; }
+    .s1-desc    { animation:fadeUp 0.6s 0.34s both; }
+    .s1-actions { animation:fadeUp 0.6s 0.44s both; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:860px){
+      html { scroll-snap-type:none; }
+      section { height:auto; min-height:100vh; flex-direction:column; }
+      nav { padding:1rem 1.5rem; }
+      .scroll-ind { display:none; }
+      #s1 { flex-direction:column; }
+      .s1-left { width:100%; padding:5rem 1.5rem 3rem; border-right:none; border-bottom:1px solid var(--ln); }
+      .s1-right { min-height:320px; }
+      #s2 { padding:4rem 1.5rem; }
+      .s2-grid { grid-template-columns:1fr 1fr; }
+      .s3-top { padding:2rem 1.5rem 1.5rem; }
+      .s3-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .s3-cell:first-child { grid-row:span 1; }
+      #s4 { padding:4rem 1.5rem; }
+      .s4-grid { grid-template-columns:1fr; }
+      #s5 { flex-direction:column; }
+      .s5-left { width:100%; padding:4rem 1.5rem 3rem; }
+      .s5-right { padding:3rem 1.5rem 6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Reum Interior</div>
+  <div class="nav-right">
+    <div class="nav-dot-wrap">
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+    </div>
+    <a href="#s5" class="nav-cta">무료 상담</a>
+  </div>
+</nav>
+
+<!-- SCROLL DOTS -->
+<div class="scroll-ind">
+  <div class="scroll-dot active" onclick="scrollTo(0,0)"></div>
+  <div class="scroll-dot" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="scroll-dot" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="scroll-dot" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="scroll-dot" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+
+<!-- 01 HERO -->
+<section id="s1">
+  <div class="s1-left">
+    <p class="s1-eyebrow">Luxury Interior Design · Est. 2014</p>
+    <h1 class="s1-title">
+      삶의 공간을<br>
+      <em>아름답게</em><br>
+      디자인합니다
+    </h1>
+    <p class="s1-desc">최상의 소재와 감각적인 디자인으로 당신만의 공간을 완성합니다. Reum 인테리어가 처음부터 끝까지 함께합니다.</p>
+    <div class="s1-actions">
+      <a href="#s5" class="btn-dark">무료 상담 예약</a>
+      <a href="#s3" class="btn-ghost">포트폴리오 보기</a>
+    </div>
+  </div>
+  <div class="s1-right">
+    <div class="s1-img">
+      <!-- 이미지: <img src="hero.jpg" alt="인테리어"> -->
+      <div class="s1-img-ph">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <rect x="4" y="12" width="48" height="32" rx="2" stroke="#b89870" stroke-width="1.5"/>
+          <path d="M10 10L28 3L46 10" stroke="#b89870" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="28" y1="3" x2="28" y2="44" stroke="#b89870" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg>
+        <p>이미지를 추가해보세요</p>
+      </div>
+    </div>
+    <div class="s1-stats">
+      <div class="s1-stat">
+        <span class="s1-stat-n">200+</span>
+        <span class="s1-stat-l">프로젝트</span>
+      </div>
+      <div class="s1-stat">
+        <span class="s1-stat-n">98%</span>
+        <span class="s1-stat-l">만족도</span>
+      </div>
+      <div class="s1-stat">
+        <span class="s1-stat-n">10년</span>
+        <span class="s1-stat-l">경력</span>
+      </div>
+    </div>
+  </div>
+  <div class="s1-scroll">
+    <div class="s1-scroll-line"></div>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- 02 SERVICES -->
+<section id="s2">
+  <div class="s2-head">
+    <div>
+      <p class="s2-eyebrow">Services</p>
+      <h2 class="s2-title">Reum의 <em>서비스</em></h2>
+    </div>
+    <p class="s2-subtitle">04 Services</p>
+  </div>
+  <div class="s2-grid">
+    <div class="s2-card">
+      <div class="s2-line"></div>
+      <span class="s2-idx">01</span>
+      <div class="s2-name">공간 설계</div>
+      <p class="s2-desc">동선과 기능성을 고려한 맞춤형 공간 레이아웃. 고객의 라이프스타일을 분석해 최적의 구조를 제안합니다.</p>
+    </div>
+    <div class="s2-card">
+      <div class="s2-line"></div>
+      <span class="s2-idx">02</span>
+      <div class="s2-name">컬러 컨설팅</div>
+      <p class="s2-desc">전문가가 제안하는 공간별 최적의 색상 팔레트. 조명과의 조화까지 고려한 정밀 컬러 플래닝.</p>
+    </div>
+    <div class="s2-card">
+      <div class="s2-line"></div>
+      <span class="s2-idx">03</span>
+      <div class="s2-name">가구 & 소품</div>
+      <p class="s2-desc">프리미엄 브랜드 가구 및 아트 소품 큐레이션. 공간의 개성을 완성하는 오브제 선별.</p>
+    </div>
+    <div class="s2-card">
+      <div class="s2-line"></div>
+      <span class="s2-idx">04</span>
+      <div class="s2-name">시공 관리</div>
+      <p class="s2-desc">전 과정 원스톱 관리로 완벽한 시공 마무리. 일정부터 품질까지 책임지는 프리미엄 서비스.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 GALLERY -->
+<section id="s3">
+  <div class="s3-top">
+    <div>
+      <p class="s3-eyebrow">Portfolio</p>
+      <h2 class="s3-title">시공 <em>갤러리</em></h2>
+    </div>
+    <p class="s3-note">사진을 추가하시면 갤러리에 반영됩니다</p>
+  </div>
+  <div class="s3-grid">
+    <div class="s3-cell">
+      <!-- <img src="living.jpg" alt="리빙룸"> -->
+      <svg width="48" height="48" viewBox="0 0 60 60" fill="none" class="s3-ph"><rect x="5" y="14" width="50" height="32" rx="2" stroke="#b89870" stroke-width="1.5"/><circle cx="18" cy="27" r="6" stroke="#b89870" stroke-width="1.5"/><path d="M5 38l12-9 10 8 12-12 16 14" stroke="#b89870" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="s3-cell-label">리빙룸</span>
+    </div>
+    <div class="s3-cell">
+      <svg width="36" height="36" viewBox="0 0 60 60" fill="none" class="s3-ph"><rect x="5" y="14" width="50" height="32" rx="2" stroke="#b89870" stroke-width="1.5"/><circle cx="18" cy="27" r="6" stroke="#b89870" stroke-width="1.5"/><path d="M5 38l12-9 10 8 12-12 16 14" stroke="#b89870" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="s3-cell-label">주방</span>
+    </div>
+    <div class="s3-cell">
+      <svg width="36" height="36" viewBox="0 0 60 60" fill="none" class="s3-ph"><rect x="5" y="14" width="50" height="32" rx="2" stroke="#b89870" stroke-width="1.5"/><circle cx="18" cy="27" r="6" stroke="#b89870" stroke-width="1.5"/><path d="M5 38l12-9 10 8 12-12 16 14" stroke="#b89870" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="s3-cell-label">침실</span>
+    </div>
+    <div class="s3-cell">
+      <svg width="36" height="36" viewBox="0 0 60 60" fill="none" class="s3-ph"><rect x="5" y="14" width="50" height="32" rx="2" stroke="#b89870" stroke-width="1.5"/><circle cx="18" cy="27" r="6" stroke="#b89870" stroke-width="1.5"/><path d="M5 38l12-9 10 8 12-12 16 14" stroke="#b89870" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="s3-cell-label">욕실</span>
+    </div>
+    <div class="s3-cell">
+      <svg width="36" height="36" viewBox="0 0 60 60" fill="none" class="s3-ph"><rect x="5" y="14" width="50" height="32" rx="2" stroke="#b89870" stroke-width="1.5"/><circle cx="18" cy="27" r="6" stroke="#b89870" stroke-width="1.5"/><path d="M5 38l12-9 10 8 12-12 16 14" stroke="#b89870" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="s3-cell-label">홈오피스</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 REVIEWS -->
+<section id="s4">
+  <div class="s4-head">
+    <div>
+      <p class="s4-eyebrow">Reviews</p>
+      <h2 class="s4-title">고객 <em>후기</em></h2>
+    </div>
+    <p class="s4-total">★★★★★ 5.0 · 리뷰 3건</p>
+  </div>
+  <div class="s4-grid">
+    <div class="s4-card">
+      <div class="s4-bar"></div>
+      <p class="s4-quote">"처음 방문했을 때부터 전문성이 느껴졌어요. 결과물이 기대 이상이었습니다."</p>
+      <div class="s4-sep"></div>
+      <div class="s4-author">
+        <div class="s4-avatar">박</div>
+        <div>
+          <div class="s4-name">박상원</div>
+          <div class="s4-loc">서울 · 아파트 34평</div>
+          <div class="s4-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="s4-card">
+      <div class="s4-bar"></div>
+      <p class="s4-quote">"디테일 하나하나를 세심하게 챙겨주셨고, 예산 내에서 최고의 결과를 냈어요."</p>
+      <div class="s4-sep"></div>
+      <div class="s4-author">
+        <div class="s4-avatar">김</div>
+        <div>
+          <div class="s4-name">김태훈</div>
+          <div class="s4-loc">대전 · 단독주택 48평</div>
+          <div class="s4-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="s4-card">
+      <div class="s4-bar"></div>
+      <p class="s4-quote">"이사 후 매일 집에 오는 게 설레요. 진심으로 추천드립니다."</p>
+      <div class="s4-sep"></div>
+      <div class="s4-author">
+        <div class="s4-avatar">김</div>
+        <div>
+          <div class="s4-name">김영민</div>
+          <div class="s4-loc">대전 · 오피스텔 22평</div>
+          <div class="s4-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CONTACT -->
+<section id="s5">
+  <div class="s5-left">
+    <p class="s5-eyebrow">Contact</p>
+    <h2 class="s5-title">지금 바로<br><em>상담</em>받으세요</h2>
+    <p class="s5-desc">연락처를 남겨주시면 24시간 내 연락드립니다. Reum 인테리어가 당신의 공간을 함께 완성해드립니다.</p>
+    <div class="s5-info">
+      <p class="s5-info-item">📍 대전광역시</p>
+      <p class="s5-info-item">📞 무료 상담 운영 중</p>
+      <p class="s5-info-item">💬 카카오톡 상담 가능</p>
+    </div>
+  </div>
+  <div class="s5-right">
+    <span class="s5-form-label">상담 신청</span>
+    <input type="text" placeholder="성함" />
+    <input type="text" placeholder="연락처 또는 이메일" />
+    <input type="text" placeholder="평수 및 공간 유형 (선택)" />
+    <input type="text" placeholder="희망 시공 시기 (선택)" />
+    <button class="s5-btn">신청하기 →</button>
+  </div>
+  <div class="s5-footer">
+    <div class="s5-ft-logo">Reum Interior</div>
+    <p class="s5-ft-copy">© 2026 Reum Interior. All rights reserved.</p>
+    <ul class="s5-ft-links">
+      <li><a href="#">인스타그램</a></li>
+      <li><a href="#">카카오톡</a></li>
+      <li><a href="#">개인정보처리방침</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  const dots = document.querySelectorAll('.scroll-dot');
+  const sections = document.querySelectorAll('section');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = [...sections].indexOf(e.target);
+        dots.forEach((d,j) => d.classList.toggle('active', i===j));
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
